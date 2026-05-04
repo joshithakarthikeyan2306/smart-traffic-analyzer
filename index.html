@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Traffic System 🚦</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h1>Smart Traffic Light System 🚦</h1>
+
+<div class="junction">
+
+    <!-- NORTH -->
+    <div class="road" id="north">
+        <div class="signal" id="signal-north">
+            <div class="light red"></div>
+            <div class="light yellow"></div>
+            <div class="light green"></div>
+            <div class="timer" id="timer-north">0</div>
+        </div>
+        <div class="stop-line"></div>
+        <div class="cars" id="cars-north"></div>
+    </div>
+
+    <!-- SOUTH -->
+    <div class="road" id="south">
+        <div class="signal" id="signal-south">
+            <div class="light red"></div>
+            <div class="light yellow"></div>
+            <div class="light green"></div>
+            <div class="timer" id="timer-south">0</div>
+        </div>
+        <div class="stop-line"></div>
+        <div class="cars" id="cars-south"></div>
+    </div>
+
+    <!-- EAST -->
+    <div class="road" id="east">
+        <div class="signal" id="signal-east">
+            <div class="light red"></div>
+            <div class="light yellow"></div>
+            <div class="light green"></div>
+            <div class="timer" id="timer-east">0</div>
+        </div>
+        <div class="stop-line"></div>
+        <div class="cars" id="cars-east"></div>
+    </div>
+
+    <!-- WEST -->
+    <div class="road" id="west">
+        <div class="signal" id="signal-west">
+            <div class="light red"></div>
+            <div class="light yellow"></div>
+            <div class="light green"></div>
+            <div class="timer" id="timer-west">0</div>
+        </div>
+        <div class="stop-line"></div>
+        <div class="cars" id="cars-west"></div>
+    </div>
+
+</div>
+
+<br>
+<button onclick="addTraffic()">Add Traffic</button>
+<button onclick="startSystem()">Start</button>
+<button onclick="loadData()">Load Table</button>
+<button onclick="loadChart()">Show Chart</button>
+
+<h3 id="stats"></h3>
+
+<!-- TABLE -->
+<table border="1" id="dataTable">
+<thead>
+<tr>
+<th>ID</th><th>N</th><th>S</th><th>E</th><th>W</th><th>Green</th><th>Time</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+
+<!-- CHART -->
+<canvas id="trafficChart"></canvas>
+
+<script src="script.js"></script>
+</body>
+</html>
